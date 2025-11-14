@@ -19,7 +19,6 @@ public class HelloModel {
     public HelloModel(NtfyConnection connection) {
         this.connection = connection;
         receiveMessage();
-
     }
 
     public ObservableList<NtfyMessageDto> getMessages() {

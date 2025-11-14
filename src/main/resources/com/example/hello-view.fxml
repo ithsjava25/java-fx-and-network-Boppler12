@@ -2,8 +2,13 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.control.Label?>
 
-<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.HelloController">
-    <children>
-        <Label fx:id="messageLabel" text="Hello, JavaFX!" />
-    </children>
-</StackPane>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.HelloController">
+    <Label fx:id="messageLabel" text="Hello, JavaFX!" />
+    <TextField fx:id="messageTextField" promptText="Skriv ditt meddelande här..."/>
+    <Button text="Send message" onAction="#sendMessage"/>
+    <ListView fx:id="messageView"/>
+</VBox>
