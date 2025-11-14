@@ -18,7 +18,7 @@ class HelloModelTest {
         var model = new HelloModel(spy);
         model.setMessageToSend("Hello World");
         //Act When
-        model.sendMessage();
+        model.sendMessage(fullMessage);
         //Assert Then
         assertThat(spy.message).isEqualTo("Hello World");
     }
@@ -30,7 +30,7 @@ class HelloModelTest {
         model.setMessageToSend("Hello World");
         stubFor(post("/mytopic").willReturn(ok()));
 
-        model.sendMessage();
+        model.sendMessage(fullMessage);
 
         //Verify call made to server
         verify(postRequestedFor(urlEqualTo("/mytopic"))

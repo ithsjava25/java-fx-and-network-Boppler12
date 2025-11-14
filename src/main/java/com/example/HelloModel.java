@@ -46,7 +46,7 @@ public class HelloModel {
         return "Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".";
     }
 
-    public void sendMessage() {
+    public void sendMessage(String fullMessage) {
         connection.send(messageToSend.get());
 
     }
