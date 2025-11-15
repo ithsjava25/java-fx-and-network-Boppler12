@@ -3,7 +3,6 @@ package com.example;
 import io.github.cdimascio.dotenv.Dotenv;
 import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -30,18 +29,15 @@ public class NtfyConnectionImpl implements NtfyConnection {
     public boolean send(String message) {
         HttpRequest httpRequest = HttpRequest.newBuilder()
                 .POST(HttpRequest.BodyPublishers.ofString(message))
-                .header("Cache", "no")
                 .uri(URI.create(hostName + "/mytopic"))
                 .build();
         try {
             //Todo: handle long blocking send requests to not freeze the JavaFX thread
             //1. Use thread send message?
             //2. Use async?
-            var reponse = http.send(httpRequest, HttpResponse.BodyHandlers.discarding());
+            var reponse = http.sendAsync(httpRequest, HttpResponse.BodyHandlers.discarding());
             return true;
-        } catch (IOException e) {
-            System.out.println("Error sending message");
-        } catch (InterruptedException e) {
+        } catch (Exception e) {
             System.out.println("Interruped sending message");
         }
         return false;

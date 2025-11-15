@@ -13,6 +13,8 @@ import javafx.scene.control.TextField;
 public class HelloController {
 
     private final HelloModel model = new HelloModel(new NtfyConnectionImpl());
+    
+    @FXML
     public ListView<NtfyMessageDto> messageView;
 
     @FXML
@@ -26,9 +28,22 @@ public class HelloController {
 
     @FXML
     private void initialize() {
+        // Validera att alla FXML-komponenter är korrekt injicerade
+        if (usernameTextField == null) {
+            System.err.println("VARNING: usernameTextField är inte kopplat från FXML!");
+        }
+        if (messageTextField == null) {
+            System.err.println("VARNING: messageTextField är inte kopplat från FXML!");
+        }
+        if (messageView == null) {
+            System.err.println("VARNING: messageView är inte kopplat från FXML!");
+            return;
+        }
+        
         if (messageLabel != null) {
             messageLabel.setText(model.getGreeting());
         }
+        
         messageView.setItems(model.getMessages());
 
         // Konfigurera ListView
@@ -39,26 +54,31 @@ public class HelloController {
                 if (empty || item == null || item.message() == null) {
                     setText(null);
                 } else {
-                    // Kontrollera om meddelandet innehåller "user"
-                    if (item.message().matches(".*user.*")) {
-                        // Visa meddelanden som innehåller "user"
-                        setText(item.message());
-                    } else {
-                        // Dölj andra meddelanden
-                        setText(null);
-                        setGraphic(null);
-                    }
+                    // Visa alla meddelanden som innehåller ett kolon (username: message format)
+                    setText(item.message());
                 }
             }
         });
     }
 
     public void sendMessage(ActionEvent actionEvent) {
+        // Säkerhetscheck för att undvika NullPointerException
+        if (usernameTextField == null || messageTextField == null) {
+            System.err.println("FEL: TextField-komponenter är inte korrekt kopplade från FXML!");
+            return;
+        }
+        
         String username = usernameTextField.getText();
         String message = messageTextField.getText();
 
+        // Hantera tom användarnamn
+        if (username == null || username.trim().isEmpty()) {
+            username = "Anonym";
+        }
+
         if (message != null && !message.trim().isEmpty()) {
-            String fullMessage = username + ": " + message;
+            String fullMessage = username.trim() + ": " + message;
+            model.setMessageToSend(fullMessage);
             model.sendMessage(fullMessage);
             messageTextField.clear();
         }
