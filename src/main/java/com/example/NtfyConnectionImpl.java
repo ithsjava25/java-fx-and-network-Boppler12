@@ -32,13 +32,12 @@ public class NtfyConnectionImpl implements NtfyConnection {
                 .uri(URI.create(hostName + "/mytopic"))
                 .build();
         try {
-            //Todo: handle long blocking send requests to not freeze the JavaFX thread
-            //1. Use thread send message?
-            //2. Use async?
-            var reponse = http.sendAsync(httpRequest, HttpResponse.BodyHandlers.discarding());
-            return true;
+            // Vänta på att requesten slutförs
+            var response = http.sendAsync(httpRequest, HttpResponse.BodyHandlers.discarding())
+                    .join(); // Blockerar tills requesten är klar
+            return response.statusCode() >= 200 && response.statusCode() < 300;
         } catch (Exception e) {
-            System.out.println("Interruped sending message");
+            System.out.println("Interrupted sending message: " + e.getMessage());
         }
         return false;
     }

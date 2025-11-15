@@ -28,7 +28,7 @@ class HelloModelTest {
     }
 
     @Test
-    void sendMessageToFakeServer(WireMockRuntimeInfo wmRuntimeInfo) {
+    void sendMessageToFakeServer(WireMockRuntimeInfo wmRuntimeInfo) throws InterruptedException {
         // Arrange
         var con = new NtfyConnectionImpl("http://localhost:" + wmRuntimeInfo.getHttpPort());
         var model = new HelloModel(con);
@@ -40,6 +40,9 @@ class HelloModelTest {
 
         // Act
         model.sendMessage(message);
+        
+        // Vänta lite för att async-requesten ska slutföras
+        Thread.sleep(500);
 
         // Assert
         verify(postRequestedFor(urlEqualTo("/mytopic"))
